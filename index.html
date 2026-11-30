@@ -237,7 +237,6 @@ function build(){
     layer.textContent='';paths=[];
     if(level===0){
       IX.regions.forEach(r=>{el('path',{d:r.d,class:'area','data-r':r.id},layer)});
-      IX.cities.forEach(c=>el('circle',{cx:c[1],cy:c[2],r:900,class:'city'},layer));
     }else data.shapes.forEach((o,i)=>paths.push(el('path',{d:o.d,class:'shape g'+o.g,'data-i':i},layer)));
     drawn=key;
   }
@@ -319,7 +318,6 @@ function render(){
       const [btn,w,h]=sized(button('big',r.ko,r.fr,'r-'+r.id)),ax=sx(r.at[0]),ay=sy(r.at[1]),[side,dy]=SPOT[r.id];
       pill(ax,ay,w,h+2,placed,[[side*(w/2+22),dy]].concat(sides(w,h+2,side,ax,ay)),()=>btn,tidy);
     });
-    IX.cities.forEach(c=>{const name=koOnly?c[0]:c[0]+' '+CITY[c[0]],x=sx(c[1]),y=sy(c[2])+15,w=textW(name,11,400)+4,rc=[x-w/2,y-11,x+w/2,y+3];if(!hits(rc,placed)){placed.push(rc);text(name,x,y,11,'cityname')}});
   }else{
     if(level===1&&view.mpp>4){
       const items=IX.villages.filter(v=>v.r===R.id).map(v=>[v,data.shapes.find(o=>o.g===3&&o.v[0]===v.id)]).filter(([,o])=>o&&o.p.length)
@@ -519,7 +517,7 @@ box.addEventListener('pointermove',e=>{
   }
 });
 function tap(t,[px,py]){
-  if(level===0){if(t&&t.dataset.r)go('r-'+t.dataset.r);return}
+  if(level===0){const near=IX.regions.find(r=>Math.hypot((r.at[0]-view.cx)/view.mpp+W/2-px,(r.at[1]-view.cy)/view.mpp+H/2-py)<18),id=t&&t.dataset.r||near&&near.id;if(id)go('r-'+id);return}
   if(!t||t.dataset.i===undefined){select(null);return}
   const i=+t.dataset.i,o=data.shapes[i];
   if(level===2&&o.g<=3){
