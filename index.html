@@ -92,6 +92,10 @@ li button[aria-current="true"]{background:var(--panel);box-shadow:inset 0 0 0 2p
 footer{margin-top:24px;font-size:.78rem;color:var(--mute);border-top:1px solid var(--line);padding-top:12px}
 footer p{margin:0 0 8px}
 footer a{color:var(--sel)}
+footer summary{display:inline-flex;align-items:center;min-height:40px;padding:0 16px;margin-bottom:8px;border:1px solid var(--line);border-radius:8px;background:var(--panel);color:var(--ink);font-weight:600;cursor:pointer;list-style:none}
+footer summary::-webkit-details-marker{display:none}
+footer summary::after{content:'▾';margin-left:8px}
+footer details[open] summary::after{content:'▴'}
 main.pick{grid-template-rows:minmax(0,2.3fr) minmax(0,1fr)}
 main.pick.many{grid-template-rows:minmax(0,3.2fr) minmax(0,1fr)}
 @media (max-width:359px){
@@ -128,6 +132,8 @@ main.pick.many{grid-template-rows:minmax(0,3.2fr) minmax(0,1fr)}
       <input type="search" id="q" placeholder="전체 검색 (예: 뫼르소, Suchots)" aria-label="부르고뉴 전체에서 마을·밭 검색">
       <div id="list"></div>
       <footer>
+        <p>참고용 시험판 · 경계: <a href="https://www.data.gouv.fr/datasets/delimitation-parcellaire-des-aoc-viticoles-de-linao">INAO</a> 2026-11-09판 가공 · 지명: <a href="https://www.data.gouv.fr/datasets/cadastre">Cadastre</a> · <a href="https://www.data.gouv.fr/pages/legal/licences/etalab-2.0">Licence Ouverte</a> · 한글 발음은 초안</p>
+        <details><summary>정보</summary>
         <p><strong>참고용 시험판입니다.</strong> 법적 효력이 있는 경계는 시청(mairie)과 INAO의 공식 도면에서 확인하세요.</p>
         <p>포도밭 경계 출처: INAO, <a href="https://www.data.gouv.fr/datasets/delimitation-parcellaire-des-aoc-viticoles-de-linao">Délimitation parcellaire des AOC viticoles de l'INAO</a>, 2026-11-09판, <a href="https://www.data.gouv.fr/pages/legal/licences/etalab-2.0">Licence Ouverte 2.0</a>. 부르고뉴 부분을 추려 좌표를 변환하고 선을 단순화했으며 겹친 구획을 정리한 가공본입니다. INAO가 만들거나 보증한 지도가 아닙니다.</p>
         <p>보졸레는 제외했습니다. 샤를마뉴 그랑 크뤼는 코르통 샤를마뉴 구역과 겹쳐 따로 표시하지 않았습니다. 다른 밭 이름들이 전부 덮는 일부 묶음 이름도 표시하지 않았습니다. 샤블리 프리미에 크뤼는 일부 밭만 이름이 구분됩니다.</p>
@@ -135,6 +141,7 @@ main.pick.many{grid-template-rows:minmax(0,3.2fr) minmax(0,1fr)}
         <p>본 로마네 프리미에 크뤼의 밭 이름만 생산 규정과 대조했습니다.</p>
         <p>마을급의 세부 지명은 지적도의 지명(lieu-dit, <a href="https://www.data.gouv.fr/datasets/cadastre">Cadastre</a>, Licence Ouverte, 파일에 기록된 갱신일은 지명마다 달라 2014~2025년)을 마을급 구획과 겹쳐 표시한 것이라, 와인에서 쓰는 밭 이름(climat)과 경계·표기가 다를 수 있습니다. 지적도 표기를 따라 악센트 부호가 빠진 이름이 많습니다. 겹치는 부분이 아주 작은 곳은 뺐고, 이름이 없는 곳도 있습니다. 점선이 지명 경계입니다.</p>
         <p>한글 발음은 초안이며 검수 전입니다. 특히 지적도 지명은 현지에서 부르는 소리와 다를 수 있습니다.</p>
+        </details>
       </footer>
     </div>
   </main>
@@ -436,16 +443,27 @@ function select(i,zoom){
 }
 /* search ignores accents, spaces and Korean tense consonants (꼬뜨 = 코트) */
 const TENSE={'ᄁ':'ᄏ','ᄄ':'ᄐ','ᄈ':'ᄑ','ᄊ':'ᄉ'};
-const norm=s=>s.normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/[ᄁᄄᄈᄊ]/g,c=>TENSE[c]).toLowerCase().replace(/[\s\-·'\/&]/g,'');
+const plain=s=>s.normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/[ᄁᄄᄈᄊ]/g,c=>TENSE[c]).replace(/ᄍ/g,'ᄌ').toLowerCase().replace(/[\s\-·'\/&]/g,'');
+/* vowels Koreans mix up in French names: 애=에, 세=셰=쉐, 쥬=주, 뮤=뮈 */
+const norm=s=>plain(s).replace(/ᅢ/g,'ᅦ').replace(/(?<!ᄋ)[ᅤᅨᅰ]/g,'ᅦ').replace(/([ᄌᄎ])ᅲ/g,'$1ᅮ').replace(/([ᄌᄎ])ᅭ/g,'$1ᅩ').replace(/ᅲ/g,'ᅱ');
+/* other spellings in use, applied to what is typed */
+const VARIANT=[['무르소','뫼르소'],['제브레','즈브레'],['쥬브레','즈브레'],['풀리니','퓔리니'],['필리니','퓔리니'],['뉘생조지','뉘생조르주'],['옥세','오세'],['생토뱅','생오뱅'],['베르주레스','베르즐레스'],['룰리','륄리'],['아무레즈','아무뢰즈'],['지브레샹','즈브레샹']].map(p=>p.map(norm));
+/* normalised spellings are worked out once per entry */
+const memo=f=>{const m=new Map();return x=>{let v=m.get(x);if(v===undefined)m.set(x,v=f(x));return v}};
+const spellings=s=>[s[0],s[1],...also(s[1])],keyed=memo(s=>spellings(s).map(norm)),exact=memo(s=>spellings(s).map(plain));
 const row=(attrs,ko,fr,aside,g)=>`<li><button ${attrs}>${g?`<span class="dot" style="--c:var(--g${g})"></span>`:''}<span class="nm"><b>${ko}</b><em lang="fr">${fr}</em></span><span class="aside">${aside}</span></button></li>`;
 const head=(t,n,g)=>`<h3>${g?`<span class="dot" style="--c:var(--g${g})"></span>`:''}<span>${t}</span><span>${n}곳</span></h3>`;
 /* search results: villages, then grand cru down, then cadastral place names */
 const order=s=>s[6]?9:s[2]===3?0:6-s[2];
 function list(){
   const q=norm($('q').value);let h='';
+  const qs=[q];VARIANT.forEach(([a,b])=>{if(q.includes(a))qs.push(q.split(a).join(b))});
+  const match=k=>qs.some(x=>k.includes(x));
   if(q){
-    const regs=IX.regions.filter(r=>[r.ko,r.fr,...ALIAS[r.id].split('  ')].concat(ALIAS[r.id]).some(t=>norm(t).includes(q)));
-    const found=IX.search.filter(s=>[s[0],s[1],...also(s[1])].some(x=>norm(x).includes(q))).sort((a,b)=>order(a)-order(b));
+    const regs=IX.regions.filter(r=>[r.ko,r.fr,...ALIAS[r.id].split('  ')].concat(ALIAS[r.id]).some(t=>match(norm(t))));
+    const typed=plain($('q').value),loose=new Set(),found=IX.search.filter(s=>keyed(s).some(match));
+    found.forEach(s=>{if(!exact(s).some(k=>k.includes(typed)))loose.add(s)});
+    found.sort((a,b)=>loose.has(a)-loose.has(b)||order(a)-order(b));
     if(regs.length)h+=head('지역',regs.length)+'<ul>'+regs.map(r=>row(`data-go="r-${r.id}"`,r.ko,r.fr,'')).join('')+'</ul>';
     if(found.length)h+=head('마을·밭',found.length)+'<ul>'+found.slice(0,60).map(s=>row(`data-go="v-${s[4]}" data-${s[6]?'p':'s'}="${s[5]}"`,s[0],s[1],`${village(s[4]).ko}<br>${s[6]?'지적도 지명':GRADES[s[2]].short||GRADES[s[2]].ko}`,s[2])).join('')+'</ul>';
     if(found.length>60)h+='<div class="msg">앞의 60곳만 보여요. 더 길게 입력해 보세요.</div>';
