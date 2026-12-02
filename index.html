@@ -40,7 +40,7 @@ nav button small{display:block;font-weight:400;font-style:italic;font-size:.74re
 .chip i{display:block;width:70%;height:7px;border-radius:2px;background:var(--c)}
 .chip[aria-pressed="false"]{background:transparent;color:var(--mute);font-weight:400;border-style:dashed}
 .chip[aria-pressed="false"] i{background:transparent;box-shadow:inset 0 0 0 1px var(--mute)}
-main{flex:1;min-height:0;display:grid;grid-template-rows:minmax(0,1.4fr) minmax(0,1fr)}
+main{flex:1;min-height:0;display:grid;grid-template-rows:minmax(0,1.2fr) minmax(0,1fr)}
 .mapbox{position:relative;overflow:hidden;background:var(--map);border-block:1px solid var(--line);touch-action:none;user-select:none;-webkit-user-select:none;cursor:grab}
 .mapbox svg{position:absolute;inset:0;width:100%;height:100%;display:block}
 #labels,#hi{pointer-events:none}
@@ -70,11 +70,11 @@ main{flex:1;min-height:0;display:grid;grid-template-rows:minmax(0,1.4fr) minmax(
 .scale div{height:6px;border:2px solid var(--ink);border-top:0}
 .status{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;background:var(--map);padding:16px;text-align:center}
 .status button,.more{background:var(--panel);border:1px solid var(--line);border-radius:8px;min-height:40px;padding:4px 14px}
-.panel{overflow-y:auto;min-height:0;padding-block:10px 24px}
-.card{background:var(--panel);border:2px solid var(--sel);border-radius:10px;padding:12px 14px;margin-bottom:10px;position:relative}
+.panel{overflow-y:auto;min-height:0;padding-block:8px 24px}
+.card{background:var(--panel);border:2px solid var(--sel);border-radius:10px;padding:10px 14px;margin-bottom:10px;position:relative}
 .card h2{font-family:var(--display);font-size:1.35rem;margin:0;padding-right:44px}
-.card .fr{font-style:italic;font-size:1rem;margin:0 0 8px}
-.card dl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:2px 14px;margin:0;font-size:.87rem}
+.card .fr{font-style:italic;font-size:1rem;margin:0 0 5px}
+.card .gr{margin:0 0 6px;font-size:.87rem}.card dl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:2px 14px;margin:0;font-size:.87rem}
 .card dt{color:var(--mute)}.card dd{margin:0}
 .card .x{position:absolute;right:4px;top:4px;width:44px;height:44px;border:0;background:transparent;font-size:1.3rem}
 .dot{display:inline-block;width:12px;height:12px;border-radius:3px;background:var(--c);margin-right:7px;vertical-align:-1px;flex:none}
@@ -138,10 +138,10 @@ main.pick.many{grid-template-rows:minmax(0,3.2fr) minmax(0,1fr)}
         <p>포도밭 경계 출처: INAO, <a href="https://www.data.gouv.fr/datasets/delimitation-parcellaire-des-aoc-viticoles-de-linao">Délimitation parcellaire des AOC viticoles de l'INAO</a>, 2026-11-09판, <a href="https://www.data.gouv.fr/pages/legal/licences/etalab-2.0">Licence Ouverte 2.0</a>. 부르고뉴 부분을 추려 좌표를 변환하고 선을 단순화했으며 겹친 구획을 정리한 가공본입니다. INAO가 만들거나 보증한 지도가 아닙니다.</p>
         <p>보졸레는 제외했습니다. 샤를마뉴 그랑 크뤼는 코르통 샤를마뉴 구역과 겹쳐 따로 표시하지 않았습니다. 다른 밭 이름들이 전부 덮는 일부 묶음 이름도 표시하지 않았습니다. 샤블리 프리미에 크뤼는 일부 밭만 이름이 구분됩니다.</p>
         <p>광역·지역급은 길·건물까지 덮일 수 있는 대략적인 범위라 처음에는 꺼 두었습니다. 면적은 구획 데이터로 계산한 값(반올림)이며, 같은 등급의 더 작은 구획과 겹치는 부분은 뺐습니다.</p>
-        <p>본 로마네·뫼르소·퓔리니 몽라셰·샤사뉴 몽라셰·생토뱅·볼네·포마르의 프리미에 크뤼 밭 이름만 생산 규정과 대조했습니다.</p>
+        <p>프리미에 크뤼 밭 이름은 본 로마네와 위 허용 품종 표시 마을만 생산 규정과 대조했습니다(본·산트네는 일부 이름이 달라 완전하지 않습니다).</p>
         <p>마을급의 세부 지명은 지적도의 지명(lieu-dit, <a href="https://www.data.gouv.fr/datasets/cadastre">Cadastre</a>, Licence Ouverte, 파일에 기록된 갱신일은 지명마다 달라 2014~2025년)을 마을급 구획과 겹쳐 표시한 것이라, 와인에서 쓰는 밭 이름(climat)과 경계·표기가 다를 수 있습니다. 지적도 표기를 따라 악센트 부호가 빠진 이름이 많습니다. 겹치는 부분이 아주 작은 곳은 뺐고, 이름이 없는 곳도 있습니다. 점선이 지명 경계입니다.</p>
         <p>한글 발음은 초안이며 검수 전입니다. 특히 지적도 지명은 현지에서 부르는 소리와 다를 수 있습니다.</p>
-        <p>허용 색·품종(뫼르소·퓔리니 몽라셰·샤사뉴 몽라셰·생토뱅·생 로맹·몽텔리·볼네·포마르·본·산트네·라두아와 몽라셰 계열 그랑 크뤼 5곳만 표시)은 생산 규정에서 허용하는 내용이며 실제 재배 비율이 아닙니다. 보조·예외 품종은 생략했습니다. 마을 규정: <a href="https://info.agriculture.gouv.fr/boagri/document_administratif-f14f68d0-cb2a-49ca-9fa5-edd6b2828624/telechargement" target="_blank" rel="noopener">뫼르소(2026년 6월 승인)</a> · <a href="https://www.bourgogne-wines.com/wine-and-terroir/bourgogne-and-its-appellations/gallery_files/site/321/19990/20255.pdf" target="_blank" rel="noopener">퓔리니 몽라셰(2011년)</a> · <a href="https://webgate.ec.europa.eu/eambrosia-api/api/v1/attachments/11332" target="_blank" rel="noopener">샤사뉴 몽라셰(2011년, EU 등록 요약본)</a> · <a href="https://www.vins-bourgogne.fr/nos-vins-nos-terroirs/la-bourgogne-et-ses-appellations/gallery_files/site/321/19990/20261.pdf" target="_blank" rel="noopener">생토뱅(2011년)</a> · <a href="https://extranet.inao.gouv.fr/fichier/pno-cdc-AOC-Blagny-cn250612.pdf" target="_blank" rel="noopener">블라니(2025년 공고안)</a> · <a href="https://info.agriculture.gouv.fr/boagri/document_administratif-3c0ee7f6-d1d2-4a6f-b5ef-592027ddaf01/telechargement" target="_blank" rel="noopener">볼네(2026년 2월 승인)</a> · <a href="https://extranet.inao.gouv.fr/fichier/PNOCDCPommard.pdf" target="_blank" rel="noopener">포마르(공고안)</a> · <a href="https://webgate.ec.europa.eu/eambrosia-api/api/v1/attachments/11146" target="_blank" rel="noopener">몽텔리(EU 등록 요약본)</a> · <a href="https://www.cavb.fr/wp-content/uploads/2025/02/CDC_Saint-Romain.pdf" target="_blank" rel="noopener">생 로맹(2024년 승인)</a> · <a href="https://extranet.inao.gouv.fr/fichier/PNOCDC-Beaune.pdf" target="_blank" rel="noopener">본(공고안)</a> · <a href="https://extranet.inao.gouv.fr/fichier/PNOCDCSantenay.pdf" target="_blank" rel="noopener">산트네(공고안)</a> · <a href="https://extranet.inao.gouv.fr/fichier/pno-CDC-Ladoix-cn260212.pdf" target="_blank" rel="noopener">라두아(2026년 공고안, 확정 전)</a>. 그랑 크뤼 규정(2011년): <a href="https://www.bourgogne-wines.com/wine-and-terroir/bourgogne-and-its-appellations/gallery_files/site/321/19990/20245.pdf" target="_blank" rel="noopener">몽라셰</a> · <a href="https://www.bourgogne-wines.jp/our-wines-our-terroir/all-bourgogne-wines/gallery_files/site/321/19990/20209.pdf" target="_blank" rel="noopener">슈발리에</a> · <a href="https://www.bourgogne-wines.com/our-wines-our-terroir/bourgogne-and-its-appellations/gallery_files/site/321/19990/20190.pdf" target="_blank" rel="noopener">바타르</a> · <a href="https://www.bourgogne-wines.jp/our-wines-our-terroir/all-bourgogne-wines/gallery_files/site/321/19990/20192.pdf" target="_blank" rel="noopener">비앙브뉘</a> · <a href="https://www.vins-bourgogne.fr/nos-vins-nos-terroirs/la-bourgogne-et-ses-appellations/gallery_files/site/321/19990/20223.pdf" target="_blank" rel="noopener">크리오</a>.</p>
+        <p>허용 품종(화이트·레드 구분 포함, 뫼르소·퓔리니 몽라셰·샤사뉴 몽라셰·생토뱅·생 로맹·몽텔리·볼네·포마르·본·산트네·라두아·블라니·코트 드 본·알록스 코르통·페르낭 베르쥬레스·사비니 레 본·쇼레 레 본·오세 뒤레스·마랑주·코트 드 뉘 8개 마을·샬로네즈 5곳·샤블리 지역 4곳·마코네 5곳과 그랑 크뤼 일부(몽라셰 계열 5곳·샤블리 7곳·코트 드 뉘 11곳·코르통 이름 붙은 밭)만 표시, 나머지 그랑 크뤼는 규정 미확인으로 비워 둠)은 생산 규정에서 허용하는 내용이며 실제 재배 비율이 아닙니다. 보조·예외 품종은 생략했습니다. 마을 규정: <a href="https://info.agriculture.gouv.fr/boagri/document_administratif-f14f68d0-cb2a-49ca-9fa5-edd6b2828624/telechargement" target="_blank" rel="noopener">뫼르소(2026년 6월 승인)</a> · <a href="https://www.bourgogne-wines.com/wine-and-terroir/bourgogne-and-its-appellations/gallery_files/site/321/19990/20255.pdf" target="_blank" rel="noopener">퓔리니 몽라셰(2011년)</a> · <a href="https://webgate.ec.europa.eu/eambrosia-api/api/v1/attachments/11332" target="_blank" rel="noopener">샤사뉴 몽라셰(2011년, EU 등록 요약본)</a> · <a href="https://www.vins-bourgogne.fr/nos-vins-nos-terroirs/la-bourgogne-et-ses-appellations/gallery_files/site/321/19990/20261.pdf" target="_blank" rel="noopener">생토뱅(2011년)</a> · <a href="https://extranet.inao.gouv.fr/fichier/pno-cdc-AOC-Blagny-cn250612.pdf" target="_blank" rel="noopener">블라니(2025년 공고안, 레드만)</a> · <a href="https://webgate.ec.europa.eu/eambrosia-api/api/v1/attachments/10717" target="_blank" rel="noopener">코트 드 본(EU 등록 요약본)</a> · <a href="https://info.agriculture.gouv.fr/boagri/document_administratif-3c0ee7f6-d1d2-4a6f-b5ef-592027ddaf01/telechargement" target="_blank" rel="noopener">볼네(2026년 2월 승인)</a> · <a href="https://extranet.inao.gouv.fr/fichier/PNOCDCPommard.pdf" target="_blank" rel="noopener">포마르(공고안)</a> · <a href="https://webgate.ec.europa.eu/eambrosia-api/api/v1/attachments/11146" target="_blank" rel="noopener">몽텔리(EU 등록 요약본)</a> · <a href="https://www.cavb.fr/wp-content/uploads/2025/02/CDC_Saint-Romain.pdf" target="_blank" rel="noopener">생 로맹(2024년 승인)</a> · <a href="https://extranet.inao.gouv.fr/fichier/PNOCDC-Beaune.pdf" target="_blank" rel="noopener">본(공고안)</a> · <a href="https://extranet.inao.gouv.fr/fichier/PNOCDCSantenay.pdf" target="_blank" rel="noopener">산트네(공고안)</a> · <a href="https://extranet.inao.gouv.fr/fichier/pno-CDC-Ladoix-cn260212.pdf" target="_blank" rel="noopener">라두아(2026년 공고안, 확정 전)</a> · <a href="https://www.cavb.fr/wp-content/uploads/2021/11/CDC-Aloxe-Corton-24-10-2011.pdf" target="_blank" rel="noopener">알록스 코르통(2011년)</a> · <a href="https://www.cavb.fr/wp-content/uploads/2021/11/CDC-Pernand-Vergelesses-05-12-2011.pdf" target="_blank" rel="noopener">페르낭 베르쥬레스(2011년)</a> · <a href="https://www.cavb.fr/wp-content/uploads/2021/11/CDC-Savigny-les-Beaune-05-12-2011.pdf" target="_blank" rel="noopener">사비니 레 본(2011년)</a> · <a href="https://www.cavb.fr/wp-content/uploads/2021/11/CDC-Chorey-les-Beaune-07-12-2011.pdf" target="_blank" rel="noopener">쇼레 레 본(2011년)</a> · <a href="https://www.cavb.fr/wp-content/uploads/2021/11/CDC-Auxey-Duresses-05-12-2011.pdf" target="_blank" rel="noopener">오세 뒤레스(2011년)</a> · <a href="https://www.cavb.fr/wp-content/uploads/2021/11/CDC-Maranges-03-11-2011.pdf" target="_blank" rel="noopener">마랑주(2011년)</a> · <a href="https://www.cavb.fr/wp-content/uploads/2021/11/CDC-Marsannay-26-11-2019.pdf" target="_blank" rel="noopener">마르사네(2019년)</a> · <a href="https://www.cavb.fr/wp-content/uploads/2024/12/CDC_Fixin_pour-BO.pdf" target="_blank" rel="noopener">픽생(2024년)</a> · <a href="https://www.cavb.fr/wp-content/uploads/2021/11/CDC-Gevrey-Chambertin-25-10-2011.pdf" target="_blank" rel="noopener">즈브레 샹베르탱(2011년)</a> · <a href="https://www.cavb.fr/wp-content/uploads/2021/11/CDC-Morey-Saint-Denis-06-12-2011.pdf" target="_blank" rel="noopener">모레 생 드니(2011년)</a> · <a href="https://www.cavb.fr/wp-content/uploads/2021/11/CDC-Chambolle-Musigny-14-11-2011.pdf" target="_blank" rel="noopener">샹볼 뮈지니(2011년)</a> · <a href="https://www.cavb.fr/wp-content/uploads/2021/11/CDC-Vougeot-04-11-2011.pdf" target="_blank" rel="noopener">부조(2011년)</a> · <a href="https://www.cavb.fr/wp-content/uploads/2021/11/CDC-Vosne-Romanee-15-11-2011.pdf" target="_blank" rel="noopener">본 로마네(2011년)</a> · <a href="https://www.cavb.fr/wp-content/uploads/2025/02/CDC_Nuits-Saint-Georges_25.pdf" target="_blank" rel="noopener">뉘 생 조르주(2025년)</a> · <a href="https://www.cavb.fr/wp-content/uploads/2026/05/CDC-MERCUREY-01-09-2025.pdf" target="_blank" rel="noopener">메르퀴레(2025년)</a> · <a href="https://www.cavb.fr/wp-content/uploads/2021/11/CdC-Rully-02-12-2011.pdf" target="_blank" rel="noopener">륄리(2011년)</a> · <a href="https://www.cavb.fr/wp-content/uploads/2021/11/CdC-Givry-171111.pdf" target="_blank" rel="noopener">지브리(2011년)</a> · <a href="https://www.cavb.fr/wp-content/uploads/2021/11/Cdc-Montagny-16-11-2011.pdf" target="_blank" rel="noopener">몽타니(2011년)</a> · <a href="https://www.cavb.fr/wp-content/uploads/2021/11/CdC-Bouzeron-171111.pdf" target="_blank" rel="noopener">부즈롱(2011년)</a> · <a href="https://www.cavb.fr/wp-content/uploads/2021/11/CDC-Irancy-02-12-2011.pdf" target="_blank" rel="noopener">이랑시(2011년)</a> · <a href="https://www.cavb.fr/wp-content/uploads/2025/12/4_CDC_Chablis_pour_homologation.pdf" target="_blank" rel="noopener">샤블리(2025년 승인 신청본)</a> · <a href="https://www.cavb.fr/wp-content/uploads/2026/06/CDC-Saint-Bris_2026.pdf" target="_blank" rel="noopener">생 브리(2026년)</a> · <a href="https://www.cavb.fr/wp-content/uploads/2022/01/Cahier-des-charges-Vezelay-publie-25-novembre-2021.pdf" target="_blank" rel="noopener">베즐레(2021년)</a> · <a href="https://www.cavb.fr/wp-content/uploads/2026/08/CDC-_Vire-Clesse_26.pdf" target="_blank" rel="noopener">비레 클레세(2026년)</a> · <a href="https://www.cavb.fr/wp-content/uploads/2022/01/Cahier-des-charges-AOC-Saint-Veran-Homologue-29-novembre-2021.pdf" target="_blank" rel="noopener">생 베랑(2021년)</a> · <a href="https://www.cavb.fr/wp-content/uploads/2021/11/CDC-Pouilly-Fuisse-V2020-BO-Agri.pdf" target="_blank" rel="noopener">푸이 퓌세</a> · <a href="https://www.cavb.fr/wp-content/uploads/2024/12/CDC_Pouilly_Loche_cn240625.pdf" target="_blank" rel="noopener">푸이 로셰(2024년)</a> · <a href="https://www.cavb.fr/wp-content/uploads/2024/12/CDC_Pouilly_Vinzelles_cn240625.pdf" target="_blank" rel="noopener">푸이 뱅젤(2024년)</a>. 그랑 크뤼 규정(2011년): <a href="https://www.bourgogne-wines.com/wine-and-terroir/bourgogne-and-its-appellations/gallery_files/site/321/19990/20245.pdf" target="_blank" rel="noopener">몽라셰</a> · <a href="https://www.bourgogne-wines.jp/our-wines-our-terroir/all-bourgogne-wines/gallery_files/site/321/19990/20209.pdf" target="_blank" rel="noopener">슈발리에</a> · <a href="https://www.bourgogne-wines.com/our-wines-our-terroir/bourgogne-and-its-appellations/gallery_files/site/321/19990/20190.pdf" target="_blank" rel="noopener">바타르</a> · <a href="https://www.bourgogne-wines.jp/our-wines-our-terroir/all-bourgogne-wines/gallery_files/site/321/19990/20192.pdf" target="_blank" rel="noopener">비앙브뉘</a> · <a href="https://www.vins-bourgogne.fr/nos-vins-nos-terroirs/la-bourgogne-et-ses-appellations/gallery_files/site/321/19990/20223.pdf" target="_blank" rel="noopener">크리오</a>. 그 외 그랑 크뤼: <a href="https://extranet.inao.gouv.fr/fichier/pno-cdc-Chambertin-cn260618.pdf" target="_blank" rel="noopener">샹베르탱(공고안)</a> · <a href="https://extranet.inao.gouv.fr/fichier/pno-cdc-Mazis-Chambertin-cn260618.pdf" target="_blank" rel="noopener">마지 샹베르탱(공고안)</a> · <a href="https://extranet.inao.gouv.fr/fichier/PNOCDCEchezeaux.pdf" target="_blank" rel="noopener">에세조(2010년 공고안)</a> · <a href="https://extranet.inao.gouv.fr/fichier/PNOCDCLaRomanee.pdf" target="_blank" rel="noopener">라 로마네(2010년 공고안)</a> · <a href="https://extranet.inao.gouv.fr/fichier/PNOCDCLaGrandeRue.pdf" target="_blank" rel="noopener">라 그랑드 뤼(2010년 공고안)</a> · <a href="https://ec.europa.eu/geographical-indications-register/eambrosia-public-api/api/v1/attachments/4435" target="_blank" rel="noopener">로마네 생 비방(EU 등록 요약본)</a> · <a href="https://webgate.ec.europa.eu/eambrosia-api/api/v1/attachments/10744" target="_blank" rel="noopener">클로 드 타르(EU 등록 요약본)</a> · <a href="https://info.agriculture.gouv.fr/boagri/document_administratif-79ea026e-4653-4237-b6d3-7d5ce4572023/telechargement" target="_blank" rel="noopener">클로 드 라 로슈·라트리시에르(관보)</a> · <a href="https://info.agriculture.gouv.fr/boagri/document_administratif-dadbd313-febb-4831-b81d-9ddfaef3575c/telechargement" target="_blank" rel="noopener">클로 생 드니·클로 드 부조(관보)</a> · <a href="https://info.agriculture.gouv.fr/boagri/document_administratif-7b3c14e3-4105-489a-91a6-3e8b7ee78017/telechargement" target="_blank" rel="noopener">코르통(관보)</a>.</p>
         </details>
       </footer>
     </div>
@@ -408,11 +408,13 @@ const areaText=o=>o.g===3?`마을급만 약 ${o.vha}ha (상위 등급 포함 ${o
 const gradeText=o=>o.g>1?`${GRADES[o.g].ko} <i>(${GRADES[o.g].fr})</i>`:o.kind==='multi'?'마을급 (더 넓게 쓰는 명칭)':'지역급 <i>(Régionale)</i>';
 const pair=p=>`${p.ko} <i lang="fr">${p.fr}</i>`;
 function fill(c,k,n,rows){
-  c.innerHTML=`<button class="x" aria-label="선택 해제">×</button><h2>${k}</h2><p class="fr" lang="fr">${n}</p><dl>${rows.map(r=>`<dt>${r[0]}</dt><dd>${r[1]}</dd>`).join('')}</dl>`;
+  /* compact card: grade sits under the title, the region row is dropped (the breadcrumb above the map already shows it) */
+  const gr=rows.find(r=>r[0]==='등급');rows=rows.filter(r=>r[0]!=='등급'&&r[0]!=='지역');
+  c.innerHTML=`<button class="x" aria-label="선택 해제">×</button><h2>${k}</h2><p class="fr" lang="fr">${n}</p>${gr?`<p class="gr">${gr[1]}</p>`:''}<dl>${rows.map(r=>`<dt>${r[0]}</dt><dd>${r[1]}</dd>`).join('')}</dl>`;
   c.querySelector('.x').onclick=()=>select(null);
 }
 /* Colours and main grapes the production rules ALLOW, not what is actually planted.
-   Covered: Meursault, Puligny-Montrachet, Chassagne-Montrachet, Saint-Aubin, Saint-Romain, Monthélie, Volnay, Pommard, Beaune, Santenay, Ladoix and the five Montrachet grands crus.
+   Covered: Meursault, Puligny-Montrachet, Chassagne-Montrachet, Saint-Aubin, Saint-Romain, Monthélie, Volnay, Pommard, Beaune, Santenay, Ladoix, Aloxe-Corton, Pernand-Vergelesses, Savigny-lès-Beaune, Chorey-lès-Beaune, Auxey-Duresses, Maranges, Marsannay, Fixin, Gevrey-Chambertin, Morey-Saint-Denis, Chambolle-Musigny, Vougeot, Vosne-Romanée, Nuits-Saint-Georges, Mercurey, Chablis (village and premier cru), Saint-Bris, Vézelay, Irancy, Rully, Givry, Montagny, Bouzeron, Viré-Clessé, Saint-Véran and the Pouilly appellations and the five Montrachet grands crus.
    Sources are listed under the 정보 fold at the bottom of the page. */
 const MRS_RW=['Charmes','Clos des Perrières','Genevrières','Le Porusot','Les Bouchères','Les Caillerets','Les Cras',"Les Gouttes d'Or",'Perrières','Porusot'];
 const MRS_W=['La Jeunellotte','La Pièce sous le Bois','Les Plures','Les Ravelles','Les Santenots Blancs','Les Santenots du Milieu','Sous Blagny',"Sous le Dos d'Ane"];
@@ -434,22 +436,61 @@ const WINE={
   'pommard':{red:1},
   'beaune':{white:CH_PB},
   'santenay':{white:CH_PB},
+  'aloxe-corton':{white:CH_PB},
+  'savigny-les-beaune':{white:CH_PB},
+  'chorey-les-beaune':{white:CH_PB},
+  'auxey-duresses':{white:CH_PB},
+  'maranges':{white:'샤르도네'},
+  'pernand-vergelesses':{white:CH_PB,whiteOnly:['Clos Berthet','Sous Frétille','Village de Pernand']},
+  'marsannay':{white:CH_PB,rose:'피노 누아 · 피노 그리'},
+  'fixin':{white:CH_PB},
+  'nuits-saint-georges':{white:CH_PB},
+  'vougeot':{white:CH_PB},
+  'morey-saint-denis':{white:CH_PB,whiteBy:{'Monts Luisants':'샤르도네 · 피노 블랑 · 알리고테'}},
+  'gevrey-chambertin':{red:1},
+  'chambolle-musigny':{red:1},
+  'vosne-romanee':{red:1},
+  'mercurey':{white:'샤르도네'},
+  /* white-only appellations (whiteAll): the single or main grape is shown, accessory grapes are omitted */
+  'chablis':{whiteAll:'샤르도네'},
+  'saint-bris':{whiteAll:'소비뇽 블랑 · 소비뇽 그리'},
+  'vezelay':{whiteAll:'샤르도네'},
+  'vire-clesse':{whiteAll:'샤르도네'},
+  'saint-veran':{whiteAll:'샤르도네'},
+  'pouilly-fuisse':{whiteAll:'샤르도네'},
+  'pouilly-loche':{whiteAll:'샤르도네'},
+  'pouilly-vinzelles':{whiteAll:'샤르도네'},
+  'rully':{white:'샤르도네'},
+  'givry':{white:'샤르도네'},
+  'montagny':{whiteAll:'샤르도네'},
+  'bouzeron':{whiteAll:'알리고테'},
+  'irancy':{red:1},
   /* Ladoix premier cru colours follow the 2026 draft (national opposition procedure), not yet final */
-  'ladoix':{white:CH_PB,whiteOnly:['En Naget','Le Rognet et Corton','Les Grêchons et Foutrières'],redOnly:['Bois Roussot','Les Buis','Les Joyeuses']}
+  'ladoix':{white:CH_PB,whiteOnly:['En Naget','Le Rognet et Corton','Les Grêchons et Foutrières'],redOnly:['Bois Roussot','Les Buis','Les Joyeuses']},
+  'blagny':{red:1},
+  'cote-de-beaune':{white:'샤르도네 <small>(그 외 확인 중)</small>'}
 };
+const CHABLIS_GC=['Les Clos','Vaudésir','Bougros','Blanchot','Preuses','Valmur','Grenouilles'];
+const RED_GC=['Chambertin','Clos de Vougeot','Mazis-Chambertin','Échezeaux','La Romanée','La Grande Rue','Romanée-Saint-Vivant','Clos de Tart','Clos de la Roche','Latricières-Chambertin','Clos Saint-Denis'];
 const MONTRACHET_GC=['Montrachet','Chevalier-Montrachet','Bâtard-Montrachet','Bienvenues-Bâtard-Montrachet','Criots-Bâtard-Montrachet'];
 function wineRows(o,g){
-  if(g===5)return MONTRACHET_GC.includes(o.n)?[['허용 색','화이트만'],['허용 품종','샤르도네']]:[];
+  if(g===5){
+    if(MONTRACHET_GC.includes(o.n)||CHABLIS_GC.includes(o.n))return [['허용 품종','화이트만 · 샤르도네']];
+    if(RED_GC.includes(o.n)||/^Corton (?!-)/.test(o.n))return [['허용 품종','레드만 · 피노 누아']];
+    return [];
+  }
   const id=(o.v||[]).find(v=>WINE[v]);
   if(!id||(g!==3&&g!==4))return [];
   const w=WINE[id];
-  if(w.red)return [['허용 색','레드만'],['허용 품종','피노 누아']];
+  if(w.whiteAll)return [['허용 품종','화이트만 · '+w.whiteAll]];
+  if(w.red)return [['허용 품종','레드만 · 피노 누아']];
   const premier=g===4, place=o.g===undefined, has=a=>!!a&&a.includes(o.n);
   if(premier&&w.only&&!has(w.only))return [];
-  if(premier&&has(w.redOnly))return [['허용 색','레드만'],['허용 품종','피노 누아']];
+  if(premier&&has(w.redOnly))return [['허용 품종','레드만 · 피노 누아']];
+  const wh=(premier&&w.whiteBy&&w.whiteBy[o.n])||w.white;
   const inBlagny=place&&has(w.blagnyPlaces), white=(premier&&has(w.whiteOnly))||inBlagny, R='피노 누아', rows=[];
-  rows.push(['허용 색',white?'화이트만':'화이트 · 레드'+(premier||place||!w.hint?'':`<br><small>${w.hint}</small>`)]);
-  rows.push(['허용 품종',white?w.white:`화이트: ${w.white}<br>레드: ${R}`]);
+  const hint=premier||place||white||!w.hint?'':`<br><small>${w.hint}</small>`;
+  rows.push(['허용 품종',white?`화이트만 · ${wh}`:`화이트 ${wh}<br>레드 ${R}${w.rose?`<br>로제 ${w.rose}`:''}${hint}`]);
   if(premier&&has(w.blagnyRed))rows.push(['다른 이름','블라니 1er 크뤼로는 레드 (피노 누아)']);
   if(premier&&id==='meursault'&&has(MRS_VOLNAY))rows.push(['다른 이름','볼네 1er 크뤼 상트노 구역과 겹쳐요. 볼네 이름으로는 레드 (피노 누아)']);
   if(inBlagny)rows.push(['다른 이름','블라니 이름으로는 레드 (피노 누아)']);
