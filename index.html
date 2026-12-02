@@ -475,23 +475,23 @@ const RED_GC=['Chambertin','Clos de Vougeot','Mazis-Chambertin','Échezeaux','La
 const MONTRACHET_GC=['Montrachet','Chevalier-Montrachet','Bâtard-Montrachet','Bienvenues-Bâtard-Montrachet','Criots-Bâtard-Montrachet'];
 function wineRows(o,g){
   if(g===5){
-    if(MONTRACHET_GC.includes(o.n)||CHABLIS_GC.includes(o.n)||o.n==='Corton-Charlemagne')return [['허용 품종','화이트만 · 샤르도네']];
-    if(o.n==='Musigny')return [['허용 품종','화이트 샤르도네<br>레드 피노 누아']];
-    if(RED_GC.includes(o.n)||/^Corton (?!-)/.test(o.n))return [['허용 품종','레드만 · 피노 누아']];
+    if(MONTRACHET_GC.includes(o.n)||CHABLIS_GC.includes(o.n)||o.n==='Corton-Charlemagne')return [['허용 품종','화이트: 샤르도네']];
+    if(o.n==='Musigny')return [['허용 품종','화이트: 샤르도네<br>레드: 피노 누아']];
+    if(RED_GC.includes(o.n)||/^Corton (?!-)/.test(o.n))return [['허용 품종','레드: 피노 누아']];
     return [];
   }
   const id=(o.v||[]).find(v=>WINE[v]);
   if(!id||(g!==3&&g!==4))return [];
   const w=WINE[id];
-  if(w.whiteAll)return [['허용 품종','화이트만 · '+w.whiteAll]];
-  if(w.red)return [['허용 품종','레드만 · 피노 누아']];
+  if(w.whiteAll)return [['허용 품종','화이트: '+w.whiteAll]];
+  if(w.red)return [['허용 품종','레드: 피노 누아']];
   const premier=g===4, place=o.g===undefined, has=a=>!!a&&a.includes(o.n);
   if(premier&&w.only&&!has(w.only))return [];
-  if(premier&&has(w.redOnly))return [['허용 품종','레드만 · 피노 누아']];
+  if(premier&&has(w.redOnly))return [['허용 품종','레드: 피노 누아']];
   const wh=(premier&&w.whiteBy&&w.whiteBy[o.n])||w.white;
   const inBlagny=place&&has(w.blagnyPlaces), white=(premier&&has(w.whiteOnly))||inBlagny, R='피노 누아', rows=[];
   const hint=premier||place||white||!w.hint?'':`<br><small>${w.hint}</small>`;
-  rows.push(['허용 품종',white?`화이트만 · ${wh}`:`화이트 ${wh}<br>레드 ${R}${w.rose?`<br>로제 ${w.rose}`:''}${hint}`]);
+  rows.push(['허용 품종',white?`화이트: ${wh}`:`화이트: ${wh}<br>레드: ${R}${w.rose?`<br>로제: ${w.rose}`:''}${hint}`]);
   if(premier&&has(w.blagnyRed))rows.push(['다른 이름','블라니 1er 크뤼로는 레드 (피노 누아)']);
   if(premier&&id==='meursault'&&has(MRS_VOLNAY))rows.push(['다른 이름','볼네 1er 크뤼 상트노 구역과 겹쳐요. 볼네 이름으로는 레드 (피노 누아)']);
   if(inBlagny)rows.push(['다른 이름','블라니 이름으로는 레드 (피노 누아)']);
