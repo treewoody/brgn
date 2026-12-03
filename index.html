@@ -118,7 +118,7 @@ main.pick.many{grid-template-rows:minmax(0,3.2fr) minmax(0,1fr)}
 </style>
 
 <div class="app">
-  <header class="gutter"><div class="top"><h1><a href="#" class="home">부르고뉴 밭 지도</a></h1><div class="lang" role="group" aria-label="지도 이름 표기"><button id="lboth">함께 보기</button><button id="lko">French</button></div></div><nav id="crumbs" aria-label="현재 위치"></nav></header>
+  <header class="gutter"><div class="top"><h1><a href="#" class="home">부르고뉴 밭 지도</a></h1><div class="lang" role="group" aria-label="지도 이름 표기"><button id="lboth">함께 보기</button><button id="lko">Eng.</button></div></div><nav id="crumbs" aria-label="현재 위치"></nav></header>
   <div class="chips gutter" id="chips" role="group" aria-label="등급 필터" hidden></div>
   <main>
     <div class="mapbox" id="mapbox">
@@ -198,7 +198,7 @@ const TV=s=>{if(!frOnly)return s;
   for(const [a,b] of PH)s=s.split(a).join(b);return s};
 function staticText(){
   const set=(sel,ko,en)=>{const e=document.querySelector(sel);if(e)e.innerHTML=frOnly?en:ko};
-  set('h1 a.home','부르고뉴 밭 지도','Burgundy Vineyard Map');set('#lboth','함께 보기','Both');set('#zall','전체','All');set('.compass','▲<br>북','▲<br>N');
+  set('h1 a.home','부르고뉴 밭 지도','Burgundy Vineyard Map');set('#lboth','한국어','Korean');set('#zall','전체','All');set('.compass','▲<br>북','▲<br>N');
   const q=document.getElementById('q');if(q)q.placeholder=frOnly?'Search everything (e.g. Meursault, Suchots)':'전체 검색 (예: 뫼르소, Suchots)';
 }
 
